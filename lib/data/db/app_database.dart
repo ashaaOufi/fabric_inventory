@@ -10,6 +10,7 @@ import 'daos/stock_items_dao.dart';
 import 'daos/movements_dao.dart';
 import 'daos/devices_dao.dart';
 import 'daos/outbox_dao.dart';
+import 'daos/conflicts_dao.dart';
 
 import 'tables/inventory_tables.dart';
 import 'tables/sync_tables.dart';
@@ -40,6 +41,7 @@ part 'app_database.g.dart';
     MovementsDao,
     DevicesDao,
     OutboxDao,
+    ConflictsDao,
   ],
 )
 class AppDatabase extends _$AppDatabase {
