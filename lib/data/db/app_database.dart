@@ -8,7 +8,8 @@ import 'daos/colors_dao.dart';
 import 'daos/accessories_dao.dart';
 import 'daos/stock_items_dao.dart';
 import 'daos/movements_dao.dart';
-
+import 'daos/devices_dao.dart';
+import 'daos/outbox_dao.dart';
 
 import 'tables/inventory_tables.dart';
 import 'tables/sync_tables.dart';
@@ -37,6 +38,8 @@ part 'app_database.g.dart';
     AccessoriesDao,
     StockItemsDao,
     MovementsDao,
+    DevicesDao,
+    OutboxDao,
   ],
 )
 class AppDatabase extends _$AppDatabase {

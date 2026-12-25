@@ -5364,6 +5364,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   );
   late final StockItemsDao stockItemsDao = StockItemsDao(this as AppDatabase);
   late final MovementsDao movementsDao = MovementsDao(this as AppDatabase);
+  late final DevicesDao devicesDao = DevicesDao(this as AppDatabase);
+  late final OutboxDao outboxDao = OutboxDao(this as AppDatabase);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
