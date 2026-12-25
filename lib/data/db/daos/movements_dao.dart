@@ -72,4 +72,28 @@ class MovementsDao extends DatabaseAccessor<AppDatabase>
   Future<int> insertMovement(MovementsCompanion movement) {
     return into(db.movements).insert(movement);
   }
+
+    // تسجيل رد الكمبيوتر، والـ Trigger يرفض أي انتقال غير مسموح
+  Future<bool> applyServerDecision({
+    required String id,
+    required String status,
+    int? ledgerBefore,
+    int? ledgerAfter,
+    int? serverSeq,
+    DateTime? receivedAt,
+  }) async {
+    final updatedRows = await (update(db.movements)
+          ..where((tbl) => tbl.id.equals(id)))
+        .write(
+      MovementsCompanion(
+        status: Value(status),
+        ledgerBefore: Value.absentIfNull(ledgerBefore),
+        ledgerAfter: Value.absentIfNull(ledgerAfter),
+        serverSeq: Value.absentIfNull(serverSeq),
+        receivedAt: Value.absentIfNull(receivedAt),
+      ),
+    );
+
+    return updatedRows > 0;
+  }
 }

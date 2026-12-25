@@ -485,8 +485,8 @@ test('يجب ترقية قاعدة البيانات من الإصدار 6 إلى
     'PRAGMA user_version',
   ).getSingle();
 
-  expect(versionRow.read<int>('user_version'), 7);
-
+  expect(versionRow.read<int>('user_version'), 8);
+  
   final cursorRow = await newDb.customSelect(
     'SELECT cursor FROM sync_state WHERE id = 1',
   ).getSingle();

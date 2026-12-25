@@ -54,14 +54,32 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase({QueryExecutor? executor})
       : super(executor ?? driftDatabase(name: 'fabric_inventory'));
 
-  @override
-  int get schemaVersion => 7;
+   @override
+  int get schemaVersion => 8;
 
-  // حماية سجل الحركات من التعديل والحذف
+   // حماية سجل الحركات: المحتوى ثابت، ورد الكمبيوتر يُكتب وفق انتقالات محددة
   Future<void> _createMovementProtectionTriggers() async {
     await customStatement('''
       CREATE TRIGGER IF NOT EXISTS prevent_movements_update
       BEFORE UPDATE ON movements
+      WHEN NEW.id IS NOT OLD.id
+        OR NEW.stock_item_id IS NOT OLD.stock_item_id
+        OR NEW.type IS NOT OLD.type
+        OR NEW.qty_delta IS NOT OLD.qty_delta
+        OR NEW.observed_before IS NOT OLD.observed_before
+        OR NEW.observed_after IS NOT OLD.observed_after
+        OR NEW.note IS NOT OLD.note
+        OR NEW.device_id IS NOT OLD.device_id
+        OR NEW.occurred_at IS NOT OLD.occurred_at
+        OR NEW.reverses_id IS NOT OLD.reverses_id
+        OR NEW.group_id IS NOT OLD.group_id
+        OR NOT (
+          (OLD.status = 'pending'
+            AND NEW.status IN ('accepted', 'review', 'rejected'))
+          OR
+          (OLD.status = 'review'
+            AND NEW.status IN ('accepted', 'rejected'))
+        )
       BEGIN
         SELECT RAISE(ABORT, 'Movements cannot be updated');
       END;
@@ -233,11 +251,18 @@ class AppDatabase extends _$AppDatabase {
           if (from < 7) {
           await _createStockItemIndexes();
         }
+
+          if (from < 8) {
+          await customStatement(
+            'DROP TRIGGER IF EXISTS prevent_movements_update',
+          );
+          await _createMovementProtectionTriggers();
+        }
         },
 
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');
-
+          await customStatement('PRAGMA recursive_triggers = ON');
           await customStatement('''
             INSERT OR IGNORE INTO sync_state (id, cursor)
             VALUES (1, 0)
