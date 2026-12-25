@@ -96,4 +96,13 @@ class MovementsDao extends DatabaseAccessor<AppDatabase>
 
     return updatedRows > 0;
   }
+
+    Future<int> getMaxServerSeq() async {
+    final maxSeq = db.movements.serverSeq.max();
+    final row = await (selectOnly(db.movements)..addColumns([maxSeq]))
+        .getSingle();
+
+    return row.read(maxSeq) ?? 0;
+  }
+  
 }

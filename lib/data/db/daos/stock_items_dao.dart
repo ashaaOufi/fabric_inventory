@@ -1,4 +1,3 @@
-
 import 'package:drift/drift.dart';
 
 import '../app_database.dart';
@@ -79,5 +78,15 @@ class StockItemsDao extends DatabaseAccessor<AppDatabase>
           ..where((tbl) => tbl.id.equals(id)))
         .write(item) >
         0;
+  }
+
+  // تغيير الرصيد مخصص لـ InventoryRepository فقط، ومع تسجيل حركة
+  Future<int> setBalance(String id, int quantity, {int? lastSeq}) {
+    return (update(db.stockItems)..where((tbl) => tbl.id.equals(id))).write(
+      StockItemsCompanion(
+        quantity: Value(quantity),
+        lastSeq: Value.absentIfNull(lastSeq),
+      ),
+    );
   }
 }
