@@ -4,6 +4,11 @@ import 'package:drift_flutter/drift_flutter.dart';
 
 import 'daos/fabric_types_dao.dart';
 import 'daos/patterns_dao.dart';
+import 'daos/colors_dao.dart';
+import 'daos/accessories_dao.dart';
+import 'daos/stock_items_dao.dart';
+import 'daos/movements_dao.dart';
+
 
 import 'tables/inventory_tables.dart';
 import 'tables/sync_tables.dart';
@@ -28,6 +33,10 @@ part 'app_database.g.dart';
    daos: [
     FabricTypesDao,
     PatternsDao,
+    ColorsDao,
+    AccessoriesDao,
+    StockItemsDao,
+    MovementsDao,
   ],
 )
 class AppDatabase extends _$AppDatabase {
