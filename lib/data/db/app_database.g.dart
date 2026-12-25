@@ -5354,6 +5354,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $OutboxTable outbox = $OutboxTable(this);
   late final $BackupsTable backups = $BackupsTable(this);
   late final $SyncStateTable syncState = $SyncStateTable(this);
+  late final FabricTypesDao fabricTypesDao = FabricTypesDao(
+    this as AppDatabase,
+  );
+  late final PatternsDao patternsDao = PatternsDao(this as AppDatabase);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();

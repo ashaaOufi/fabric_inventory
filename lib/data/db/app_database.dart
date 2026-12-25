@@ -2,6 +2,9 @@
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 
+import 'daos/fabric_types_dao.dart';
+import 'daos/patterns_dao.dart';
+
 import 'tables/inventory_tables.dart';
 import 'tables/sync_tables.dart';
 
@@ -21,6 +24,10 @@ part 'app_database.g.dart';
     Outbox,
     Backups,
     SyncState,
+  ],
+   daos: [
+    FabricTypesDao,
+    PatternsDao,
   ],
 )
 class AppDatabase extends _$AppDatabase {
